@@ -1,0 +1,13 @@
+services:
+  postgres:
+    image: ankane/pgvector
+    container_name: langchain-psql
+    ports:
+      - '5430:5432'
+    environment:
+      POSTGRES_PASSWORD: root
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
